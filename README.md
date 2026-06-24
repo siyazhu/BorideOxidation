@@ -1,0 +1,79 @@
+# BorideOxidation
+
+Thermodynamic workflow for modeling oxidation of mixed Mo--V diborides,
+Mo\(_x\)V\(_{1-x}\)B\(_2\), using GRACE-computed phase energies.
+
+## Overview
+
+This repository contains scripts and generated summary data for a simplified
+oxidation model of mixed borides. The workflow is:
+
+1. Generate SQS structures for mixed Mo--V borides and compute their energies
+   with GRACE.
+2. Collect elemental, oxide, boride, and intermetallic structures from
+   Materials Project and compute their energies with GRACE.
+3. Organize the calculated energies into phase tables.
+4. Fit the boride 0 K enthalpy with a Redlich--Kister model.
+5. Add ideal configurational entropy on the Mo/V boride sublattice as the only
+   temperature-dependent term.
+6. Minimize an oxygen grand potential at fixed initial composition,
+   temperature, and oxygen chemical potential.
+
+The model treats non-boride phases as line compounds with constant energies.
+Oxygen is controlled by an external chemical potential, so oxygen is not a
+conserved element in the optimization.
+
+## Repository Layout
+
+- `scripts/`
+  - PowerShell utilities for preparing phase tables and solving the linear
+    programming problem.
+- `matlab/`
+  - MATLAB scan and plotting scripts.
+  - `run_oxidation_scan.m`: one-dimensional scans versus oxygen chemical
+    potential or oxygen pressure.
+  - `run_muO_T_phase_map.m`: assemblage map in the \(\mu_O\)-temperature plane.
+  - `run_muO_x_phase_map.m`: assemblage map in the \(\mu_O\)-initial-composition
+    plane.
+- `tables/`
+  - Processed phase tables, RK coefficients, and compact scan summaries.
+- `figures/`
+  - PNG figures used in the report.
+- `report/`
+  - LaTeX source and compiled PDF report.
+
+## Main Thermodynamic Model
+
+For a boride pseudo-phase Mo\(_y\)V\(_{1-y}\)B\(_2\),
+
+\[
+G_{\mathrm{boride}}(y,T)
+= H_{\mathrm{RK}}(y)
++ k_B T \left[y\ln y + (1-y)\ln(1-y)\right].
+\]
+
+For each fixed initial composition \(x_{\mathrm{Mo}}\), temperature \(T\), and
+oxygen chemical potential \(\mu_O\), the phase amounts are obtained by
+minimizing
+
+\[
+\Omega =
+\sum_p n_p \left(G_p - a_{p,O}\mu_O\right),
+\]
+
+subject to Mo, V, and B conservation. Here \(n_p\) is the amount of phase \(p\)
+in formula units, and \(a_{p,E}\) is the stoichiometric coefficient of element
+\(E\) in phase \(p\).
+
+## Report
+
+The current English summary report is available at:
+
+- `report/movb_oxidation_report.pdf`
+- `report/movb_oxidation_report.tex`
+
+## Notes
+
+The raw downloaded Materials Project/GRACE calculation folders are not included
+in this repository. The committed CSV tables are the processed inputs used by
+the MATLAB and PowerShell scripts.

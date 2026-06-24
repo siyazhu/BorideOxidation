@@ -1,0 +1,8 @@
+region_id,assemblage_family,grid_point_count
+1,2 borides,20
+2,B2O3 + Mo + MoVB2,88
+3,B2O3 + VMo,187
+4,B2O3 + Mo + VBO3,330
+5,B2O3 + MoO3 + VBO3,11
+6,B2O3 + MoO3 + VBO4,407
+7,MoVB2,24

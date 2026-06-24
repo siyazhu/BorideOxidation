@@ -1,0 +1,18 @@
+y = Cr / (Cr + Hf) on the metal sublattice of Cr_y Hf_(1-y) B2
+
+Units:
+  H_b, G_b, and RK coefficients below are eV per Cr/Hf B2 formula unit.
+  energy_eV_per_atom columns are average eV per atom from the calculation output.
+
+RK model:
+  H_b(y) = (1-y) H_HfB2 + y H_CrB2
+           + y(1-y) * Sum_k L_k * (2y-1)^k
+
+Endpoints:
+  H_HfB2 = -26.33841
+  H_CrB2 = -23.96444
+
+Configurational entropy model:
+  G_b(y,T) = H_b(y) + k_B T [ y ln(y) + (1-y) ln(1-y) ]
+
+Use k_B = 8.617333262145e-5 eV/K. The entropy term is zero at y=0 and y=1 by limit.

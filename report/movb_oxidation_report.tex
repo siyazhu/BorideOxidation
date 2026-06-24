@@ -1,0 +1,289 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue
+}
+
+\title{Thermodynamic Modeling of Oxidation in Mixed Mo--V Borides}
+\author{}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We developed a simplified thermodynamic model for the oxidation of mixed Mo--V diborides,
+with composition Mo$_x$V$_{1-x}$B$_2$. The model combines 0 K first-principles energies
+for borides, elements, oxides, and intermetallic phases with an ideal configurational
+entropy term on the Mo/V sublattice of the boride. For each initial Mo fraction, temperature,
+and oxygen chemical potential, the equilibrium phase assemblage is obtained by minimizing
+an oxygen grand potential subject to Mo, V, and B conservation. The main result is that
+boride oxidation at fixed oxygen chemical potential is discontinuous: at the oxidation
+threshold, the Mo-rich boride branch can disappear immediately, producing B$_2$O$_3$ and
+metallic Mo while the remaining boride becomes V-rich.
+\end{abstract}
+
+\section{Data Generation}
+
+The input data consist of two groups of 0 K energies.
+
+\paragraph{Mixed borides.}
+For the Mo--V boride phase, special quasirandom structures (SQS) were generated at multiple
+Mo/V compositions to approximate substitutional disorder on the metal sublattice. The
+energies of these structures were then computed using GRACE. These calculations provide
+the composition-dependent 0 K enthalpy data for Mo$_x$V$_{1-x}$B$_2$.
+
+\paragraph{Non-boride phases.}
+Candidate elemental phases, oxides, borides, and intermetallic compounds were obtained
+from Materials Project structures. Their energies were also evaluated using GRACE, so that
+all phases entering the thermodynamic model are on the same energy scale. This structure
+collection and GRACE energy calculation workflow was completed by Chase.
+
+\paragraph{Post-processing.}
+Custom code was written to organize all calculated energies into phase tables. The
+Mo--V boride energies were fit with a Redlich--Kister (RK) form, and the fitted boride
+enthalpy was combined with ideal configurational entropy. This configurational entropy
+is the only temperature-dependent term included in the present model.
+
+\section{Thermodynamic Model}
+
+Let \(y\) denote the Mo fraction on the metal sublattice of the boride phase. The boride
+free energy per Mo/VB$_2$ formula unit is modeled as
+\begin{equation}
+G_{\mathrm{boride}}(y,T)
+= H_{\mathrm{RK}}(y)
++ k_B T \left[y\ln y + (1-y)\ln(1-y)\right],
+\end{equation}
+where
+\begin{equation}
+H_{\mathrm{RK}}(y)
+= (1-y)H_{\mathrm{VB_2}} + yH_{\mathrm{MoB_2}}
++ y(1-y)\sum_i L_i(2y-1)^i .
+\end{equation}
+
+All non-boride phases are treated as line compounds with constant energies,
+\begin{equation}
+G_p(T) = G_p^0 .
+\end{equation}
+No vibrational entropy, electronic entropy, thermal expansion, heat capacity, or solubility
+in oxides/intermetallics is included at this stage.
+
+For a fixed initial composition \(x_0\), temperature \(T\), and oxygen chemical potential
+\(\mu_O\), the model minimizes an oxygen grand potential over the phase amounts \(n_p\).
+Here \(n_p\) is the amount of phase \(p\) measured in formula units, and
+\(a_{p,E}\) is the stoichiometric coefficient of element \(E\) in one formula unit of
+phase \(p\). For example, for B$_2$O$_3$, \(a_{p,\mathrm{B}}=2\) and
+\(a_{p,\mathrm{O}}=3\); for a boride pseudo-phase Mo$_y$V$_{1-y}$B$_2\),
+\(a_{p,\mathrm{Mo}}=y\), \(a_{p,\mathrm{V}}=1-y\), and
+\(a_{p,\mathrm{B}}=2\). The oxygen grand potential is
+\begin{equation}
+\Omega =
+\sum_p n_p \left(G_p - a_{p,O}\mu_O\right),
+\end{equation}
+subject to conservation of Mo, V, and B,
+\begin{align}
+\sum_p n_p a_{p,\mathrm{Mo}} &= x_0, \\
+\sum_p n_p a_{p,\mathrm{V}}  &= 1-x_0, \\
+\sum_p n_p a_{p,\mathrm{B}}  &= 2,
+\end{align}
+with \(n_p \ge 0\). Oxygen is not conserved because the system is coupled to an oxygen
+reservoir through \(\mu_O\). The reported phase fractions are computed from the optimized
+phase amounts.
+
+The boride is represented by a grid of pseudo-phases at different \(y\) values. This allows
+the optimization to select either a single boride composition or two coexisting boride
+compositions when the boride free-energy curve has a miscibility gap.
+
+\section{\texorpdfstring{Oxidation at \(x_{\mathrm{Mo}}=0.5\) and 700 K}{Oxidation at xMo=0.5 and 700 K}}
+
+Figure~\ref{fig:boride-composition} shows the optimized boride composition for an initial
+composition \(x_{\mathrm{Mo}}=0.5\) at 700 K. At low oxygen chemical potential, the boride
+lies inside a miscibility gap and separates into two boride phases. In the present grid,
+these are approximately a V-rich boride and a Mo-rich boride.
+
+When \(\mu_O\) reaches the oxidation threshold, the Mo-rich boride branch disappears
+abruptly. This is a direct consequence of working at fixed oxygen chemical potential rather
+than fixed oxygen content. Once the threshold is crossed, the system can absorb a finite
+amount of oxygen from the reservoir. The equilibrium state forms B$_2$O$_3$ and metallic
+Mo, while the remaining boride becomes V-rich. In other words, the transition is not
+``adding an infinitesimal amount of oxygen'' to a closed system; it is a grand-potential
+transition into a new phase assemblage.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../figures/movb_scan_x0p5_T700_boride_xMo_vs_oxygen_axis.png}
+  \caption{Optimized boride composition at \(x_{\mathrm{Mo}}=0.5\), 700 K. The two active
+  boride pseudo-phases at low \(\mu_O\) indicate boride miscibility. At the oxidation
+  threshold, the Mo-rich boride phase disappears and the remaining boride shifts toward
+  the V-rich branch.}
+  \label{fig:boride-composition}
+\end{figure}
+
+The non-boride phase fractions in Fig.~\ref{fig:nonboride-fractions} clarify the oxidation
+sequence. Boron is oxidized first, forming B$_2$O$_3$. To preserve the MB$_2$ stoichiometry
+of the remaining boride, some Mo leaves the boride lattice and appears as metallic Mo,
+which drives the remaining boride composition toward lower \(x_{\mathrm{Mo}}\). As
+\(\mu_O\) increases further, the boride becomes progressively more V-rich until it reaches
+the VB$_2$ end member.
+
+At higher oxygen chemical potential, B is fully oxidized to B$_2$O$_3$ and V leaves the
+boride. The previously formed Mo combines with V to form the VMo intermetallic phase.
+Further oxidation produces VBO$_3$, and Mo is released again as metallic Mo. As \(\mu_O\)
+continues to increase, Mo is oxidized to MoO$_3$ while VBO$_3$ remains stable over a short
+range. Finally, VBO$_3$ is oxidized further to VBO$_4$, and the high-\(\mu_O\) assemblage
+is B$_2$O$_3$ + MoO$_3$ + VBO$_4$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../figures/movb_scan_x0p5_T700_nonboride_phase_fraction_vs_muO.png}
+  \caption{Non-boride phase fractions at \(x_{\mathrm{Mo}}=0.5\), 700 K. The sequence
+  shows B$_2$O$_3$ formation first, followed by Mo release, VMo formation, VBO$_3$
+  formation, MoO$_3$ formation, and finally VBO$_4$ formation.}
+  \label{fig:nonboride-fractions}
+\end{figure}
+
+\section{Composition--Oxygen Potential Map}
+
+To understand how the oxidation sequence changes with the initial Mo fraction, we scanned
+a two-dimensional grid in \(x_{\mathrm{Mo}}\) and \(\mu_O\) at fixed temperature. The
+resulting phase assemblage map is shown in Fig.~\ref{fig:x-muo-map}. The plot is drawn as
+boundary lines rather than colored regions; the numbered fields correspond to the phase
+assemblages listed in Table~\ref{tab:regions}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../figures/movb_muO_x_phase_map/assemblage_region_map.png}
+  \caption{Phase assemblage boundaries in the \(x_{\mathrm{Mo}}\)--\(\mu_O\) grid at
+  fixed temperature. Region numbers are defined in Table~\ref{tab:regions}. Some numbered
+  features are line-like or narrow transition bands rather than broad two-dimensional
+  phase fields.}
+  \label{fig:x-muo-map}
+\end{figure}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.12\textwidth}
+                  >{\raggedright\arraybackslash}p{0.44\textwidth}
+                  >{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+\caption{Numbered phase assemblages in the \(x_{\mathrm{Mo}}\)--\(\mu_O\) map.}
+\label{tab:regions}\\
+\toprule
+Region & Assemblage & Comment \\
+\midrule
+\endfirsthead
+\toprule
+Region & Assemblage & Comment \\
+\midrule
+\endhead
+1  & MoVB$_2$ & Single boride phase. \\
+2  & B$_2$O$_3$ + V & Line-like feature at the V-rich endpoint. \\
+3  & B$_2$O$_3$ + VBO$_3$ & Line-like feature at the V-rich endpoint. \\
+4  & B$_2$O$_3$ + VBO$_4$ & Line-like feature at the V-rich endpoint. \\
+5  & B$_2$O$_3$ + Mo + MoVB$_2$ & Partially oxidized boride region. \\
+6  & B$_2$O$_3$ + VMo + MoVB$_2$ & Narrow transition feature. \\
+7  & B$_2$O$_3$ + V + V$_3$Mo & V-rich path after boride disappearance. \\
+8  & B$_2$O$_3$ + V$_3$Mo + VBO$_3$ & Line-like or very narrow transition feature. \\
+9  & B$_2$O$_3$ + VBO$_3$ + VMo & Narrow transition feature. \\
+10 & B$_2$O$_3$ + Mo + VBO$_3$ & Broad VBO$_3$-containing oxidation region. \\
+11 & B$_2$O$_3$ + MoO$_3$ + VBO$_3$ & Narrow transition feature before VBO$_4$. \\
+12 & B$_2$O$_3$ + MoO$_3$ + VBO$_4$ & High-\(\mu_O\) fully oxidized region. \\
+13 & B$_2$O$_3$ + V$_3$Mo + VMo & Intermediate composition path after boride disappearance. \\
+14 & 2 borides & Boride miscibility gap. \\
+15 & B$_2$O$_3$ + VMo & Stoichiometric \(x_{\mathrm{Mo}}=0.5\) line. \\
+16 & B$_2$O$_3$ + Mo + VMo & Mo-rich path after boride disappearance. \\
+17 & B$_2$O$_3$ + Mo & Line-like feature at the Mo-rich endpoint. \\
+18 & B$_2$O$_3$ + MoO$_3$ & Line-like feature at the Mo-rich endpoint. \\
+\bottomrule
+\end{longtable}
+
+The \(x_{\mathrm{Mo}}=0.5\) oxidation sequence discussed above is special because it falls
+on the stoichiometric VMo line after the boride disappears. In the two-dimensional map,
+this corresponds to Region 15, B$_2$O$_3$ + VMo, which is a line-like feature rather than
+a broad two-dimensional field.
+
+After Region 5, where a residual boride coexists with B$_2$O$_3$ and Mo, the subsequent
+path depends on the initial Mo fraction. For Mo-rich compositions, \(x_{\mathrm{Mo}}>0.5\),
+the system enters Region 16, B$_2$O$_3$ + Mo + VMo. For V-rich compositions,
+approximately \(x_{\mathrm{Mo}}<0.25\), it enters Region 7, B$_2$O$_3$ + V + V$_3$Mo.
+At intermediate compositions, the corresponding assemblage is Region 13,
+B$_2$O$_3$ + V$_3$Mo + VMo. Upon further increasing \(\mu_O\), all paths eventually enter
+the VBO$_3$-containing Region 10.
+
+\section{Role of Temperature}
+
+In this simplified model, temperature enters only through the configurational entropy of
+the mixed boride:
+\begin{equation}
+G_{\mathrm{boride}}(y,T)
+= H_{\mathrm{RK}}(y)
++ k_B T \left[y\ln y + (1-y)\ln(1-y)\right].
+\end{equation}
+All other phases are treated as line compounds with temperature-independent energies.
+Therefore, changing temperature only changes the size of the initial boride
+miscibility gap, i.e., the boundary between the single-boride region and the two-boride
+region (Regions 1 and 14 in Fig.~\ref{fig:x-muo-map}). The oxidation sequence involving
+B$_2$O$_3$, metallic/intermetallic phases, VBO$_3$, MoO$_3$, and VBO$_4$ is independent
+of temperature in the present model.
+
+This temperature effect is illustrated in Fig.~\ref{fig:temperature-boride}. Lower
+temperature stabilizes a wider two-boride miscibility gap, while higher temperature
+shrinks the two-phase window and eventually gives a single mixed boride before oxidation.
+Once oxidation begins, the same qualitative sequence is followed because the non-boride
+phases carry no temperature dependence in this model.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{../figures/movb_scan_x0p5_T500_boride_xMo_vs_oxygen_axis.png}\\
+    \small (a) 500 K
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{../figures/movb_scan_x0p5_T900_boride_xMo_vs_oxygen_axis.png}\\
+    \small (b) 900 K
+  \end{minipage}
+
+  \vspace{0.5em}
+
+  \begin{minipage}{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{../figures/movb_scan_x0p5_T1500_boride_xMo_vs_oxygen_axis.png}\\
+    \small (c) 1500 K
+  \end{minipage}
+  \caption{Optimized boride compositions at \(x_{\mathrm{Mo}}=0.5\) for selected
+  temperatures. The temperature dependence comes only from configurational entropy in
+  the boride. As temperature increases, the miscibility gap narrows and the unoxidized
+  boride approaches a single mixed phase.}
+  \label{fig:temperature-boride}
+\end{figure}
+
+\section{Summary}
+
+The current model provides a compact equilibrium description of Mo--V--B oxidation under
+an open oxygen reservoir. Its key conclusions are:
+\begin{itemize}
+  \item At 700 K and \(x_{\mathrm{Mo}}=0.5\), the unoxidized boride can split into two
+  boride compositions.
+  \item At the oxidation threshold, fixed-\(\mu_O\) equilibrium produces a finite amount
+  of B$_2$O$_3$ and Mo, and the Mo-rich boride branch disappears.
+  \item The remaining boride becomes progressively V-rich as \(\mu_O\) increases, until
+  it disappears.
+  \item After boride disappearance, the path depends on the initial \(x_{\mathrm{Mo}}\):
+  Mo-rich, V-rich, and intermediate compositions follow different intermetallic pathways.
+  \item Because temperature dependence is included only for the boride configurational
+  entropy, temperature mainly affects the miscibility gap of the starting boride.
+\end{itemize}
+
+\end{document}

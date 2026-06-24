@@ -1,0 +1,18 @@
+# MATLAB generated binary outputs
+*.fig
+*.mat
+
+# LaTeX auxiliary files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# Large/reproducible scan outputs
+tables/*_phase_fractions_long.csv
+tables/*_phase_fractions_wide.csv
+
+# Local agent/app state
+.agents/
+.codex/

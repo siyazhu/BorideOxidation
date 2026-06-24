@@ -1,0 +1,9 @@
+region_id,assemblage_family,grid_point_count
+1,MoVB2,7854
+2,B2O3 + V,36
+3,B2O3 + V + V3Mo,1172
+4,B2O3 + V3Mo,62
+5,B2O3 + V3Mo + VMo,1776
+6,B2O3 + VMo,86
+7,B2O3 + Mo + VMo,5150
+8,B2O3 + Mo,125

@@ -5,7 +5,7 @@ clear; clc;
 % Temperature and scan grid.
 % xValues is the initial M1 fraction in M1_x M2_(1-x) B2.
 TValue = 700;                  % K
-xValues = 0:0.02:1;
+xValues = 0:0.01:1;
 muOValues = -9:0.005:-8.5;  % eV per O atom
 
 % System definition. For Hf-Zr-B, M1 is Hf and M2 is Zr.

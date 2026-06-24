@@ -1,19 +1,13 @@
 region_id,assemblage_family,grid_point_count
-1,MoVB2,173
-2,B2O3 + V,23
-3,B2O3 + VBO3,56
-4,B2O3 + VBO4,61
-5,B2O3 + Mo + MoVB2,589
-6,B2O3 + VMo + MoVB2,48
-7,B2O3 + V + V3Mo,276
-8,B2O3 + V3Mo + VBO3,12
-9,B2O3 + VBO3 + VMo,72
-10,B2O3 + Mo + VBO3,2450
-11,B2O3 + MoO3 + VBO3,98
-12,B2O3 + MoO3 + VBO4,2989
-13,B2O3 + V3Mo + VMo,288
-14,2 borides,196
-15,B2O3 + VMo,29
-16,B2O3 + Mo + VMo,696
-17,B2O3 + Mo,92
-18,B2O3 + MoO3,63
+1,MoVB2,1801
+2,B2O3 + V,36
+3,B2O3 + Mo + MoVB2,7475
+4,B2O3 + VMo + MoVB2,441
+5,B2O3 + V3Mo + MoVB2,72
+6,B2O3 + V + V3Mo,864
+7,B2O3 + V3Mo,39
+8,B2O3 + V3Mo + VMo,936
+9,2 borides,2072
+10,B2O3 + VMo,48
+11,B2O3 + Mo + VMo,2352
+12,B2O3 + Mo,125

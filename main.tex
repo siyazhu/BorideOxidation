@@ -277,6 +277,132 @@ Mo--V--B shows delayed boron oxidation and rich secondary phase chemistry,
 whereas Hf--Zr--B shows earlier boron oxidation and direct partitioning into
 HfO$_2$, ZrO$_2$, and boron oxides.
 
+\section{Comparison with a High-Throughput HEA Oxidation Framework}
+
+Sauceda et al. developed a high-throughput finite-temperature phase-prediction
+framework for oxidation in refractory high-entropy alloys. Their workflow also
+combines a database of candidate phases, calculated phase energies, finite-temperature
+free-energy corrections, and grand-canonical linear programming to determine equilibrium
+phase assemblages during oxidation. In that sense, their work and the present model share
+the same thermodynamic backbone: both ask which combination of phases minimizes the
+appropriate free-energy functional under elemental conservation constraints.
+
+The purpose of the present model is different. Rather than screening a large number of
+high-entropy alloy compositions, we focus on composition-resolved oxidation pathways in
+mixed diborides. Two aspects are especially important for this problem: treating oxygen as
+an external reservoir and allowing the residual boride composition to change during
+oxidation.
+
+\subsection{Oxygen Chemical Potential Instead of Fixed Oxygen Content}
+
+In the HEA oxidation framework, oxidation is explored by adding different finite amounts
+of oxygen to the alloy system. The oxygen chemical potential is then obtained as part of
+the equilibrium solution. This is a useful way to describe how a closed or finite
+oxygen-containing system evolves as oxygen is added.
+
+Here we instead use \(\mu_O\) as an externally imposed variable and minimize an oxygen
+grand potential. This is the natural ensemble for oxidation under a gas reservoir:
+experimentally, a sample exposed to air or controlled oxygen partial pressure is not
+constrained to contain a fixed number of oxygen atoms. It is coupled to an environment
+that sets the oxygen chemical potential, or equivalently \(p_{\mathrm{O}_2}\) after a
+choice of oxygen reference. This distinction is important because phase changes can occur
+discontinuously at a critical \(\mu_O\). Once the grand-potential threshold is crossed,
+the system can absorb a finite amount of oxygen from the reservoir and enter a new
+assemblage, rather than being restricted to an infinitesimal oxygen uptake step.
+
+\subsection{Variable Boride Composition}
+
+A second difference is the treatment of the parent mixed phase. In a fixed-composition
+approximation, the boride would be constrained to remain
+\(M_{1,x_0}M_{2,1-x_0}\)B$_2$ throughout oxidation. The only remaining optimization
+variables would be the phase amounts. This approximation is restrictive for selective
+oxidation because removal of boron from the boride would force \(M_1\) and \(M_2\) to
+leave the boride lattice in their initial ratio.
+
+The present model instead allows the residual boride composition
+\(x_{M_1}^{\mathrm{boride}}\) to be optimized together with the phase fractions. The
+effect of this additional degree of freedom is shown in
+Fig.~\ref{fig:fixed-variable-comparison}. The comparison is made by running two otherwise
+identical calculations. In the variable model, the RK-fitted boride is represented by a
+grid of boride pseudo-phases, allowing the residual boride to change composition or split
+into two boride phases. In the fixed model, only one boride pseudo-phase is retained for
+each initial composition, with the same metal ratio as the initial boride.
+
+\begin{figure}[p]
+  \centering
+  \begin{minipage}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/movb_fixed_boride_muO_x_phase_map/assemblage_region_map.png}\\
+    \small (a) Mo--V--B, fixed boride
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/movb_muO_x_phase_map/assemblage_region_map.png}\\
+    \small (b) Mo--V--B, variable boride
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/movb_fixed_boride_muO_x_phase_map/oxidation_onset_comparison.png}\\
+    \small (c) Mo--V--B onset comparison
+  \end{minipage}
+
+  \vspace{0.8em}
+
+  \begin{minipage}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/hfzrb_fixed_boride_muO_x_phase_map/assemblage_region_map.png}\\
+    \small (d) Hf--Zr--B, fixed boride
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/hfzrb_muO_x_phase_map/assemblage_region_map.png}\\
+    \small (e) Hf--Zr--B, variable boride
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/hfzrb_fixed_boride_muO_x_phase_map/oxidation_onset_comparison.png}\\
+    \small (f) Hf--Zr--B onset comparison
+  \end{minipage}
+  \caption{Control calculation comparing fixed-composition and variable-composition
+  boride models. The left and middle columns compare phase assemblage maps obtained when
+  the boride composition is fixed to the initial metal ratio or allowed to evolve. The
+  right column compares the predicted oxidation onset \(\mu_O\). Allowing the boride
+  composition to change shifts the oxidation boundary to lower oxygen chemical potential
+  and reveals intermediate residual-boride pathways that are absent in the
+  fixed-composition treatment.}
+  \label{fig:fixed-variable-comparison}
+\end{figure}
+
+The fixed-composition approximation does not merely shift the oxidation boundary. It
+changes the accessible reaction pathways. In Mo--V--B, the variable-composition model
+allows partial oxidation to proceed by forming B$_2$O$_3$ and expelling Mo, while the
+remaining boride becomes V-rich. In contrast, if the boride is forced to keep its initial
+composition, oxidation of B requires Mo and V to leave the boride lattice in the imposed
+ratio. This removes the lower-energy intermediate state containing B$_2$O$_3$, metallic
+Mo, and a V-rich residual boride. The predicted oxidation route is therefore qualitatively
+different, not simply displaced to a slightly different \(\mu_O\).
+
+The size of this error is composition dependent. The discrepancy between the fixed and
+variable models is largest on the V-rich side for Mo--V--B and on the Zr-rich side for
+Hf--Zr--B. In these compositions, the fixed-composition constraint artificially forces a
+large amount of V or Zr to leave the boride together with oxidized boron. This is
+thermodynamically costly compared with retaining V or Zr in the boride while preferentially
+expelling the species that is more easily accommodated outside the boride, such as
+metallic Mo in Mo--V--B or HfO$_2$ in Hf--Zr--B. The fixed model therefore requires a
+higher oxygen chemical potential before oxidation becomes favorable.
+
+In the variable-composition model, this missing degree of freedom is restored. The system
+can follow a lower-energy selective oxidation pathway: Mo can leave the Mo--V boride as a
+metallic or intermetallic phase, and Hf can leave the Hf--Zr boride as HfO$_2$, while the
+residual boride becomes enriched in V or Zr. The V- or Zr-rich boride then oxidizes only at
+higher oxygen chemical potential. Thus, allowing the boride composition to evolve does not
+only refine the phase boundary; it restores physically important oxidation pathways that
+are inaccessible in a fixed-composition treatment.
+
 \section{Role of Temperature}
 
 In this simplified model, temperature enters only through the configurational entropy of
@@ -292,6 +418,14 @@ miscibility gap, i.e., the boundary between the single-boride region and the two
 region (Region 1 and 14 in Figure 3). The oxidation sequence involving B$_2$O$_3$, metallic/intermetallic phases,
 VBO$_3$, MoO$_3$, and VBO$_4$ is independent of temperature in the present model.
 This temperature effect is illustrated in Fig.~\ref{fig:temperature-boride}. Lower temperature stabilizes a wider two-boride miscibility gap, while higher temperature shrinks the two-phase window and eventually gives a single mixed boride before oxidation. Once oxidation begins, the same qualitative sequence is followed because the non-boride phases carry no temperature dependence in this model.
+
+This is another difference from the high-throughput HEA oxidation framework discussed
+above. In that work, finite-temperature Gibbs energies were corrected using a SISSO-based
+descriptor that estimates lattice/vibrational free-energy contributions, together with
+additional temperature-dependent terms for the alloy phase. Those corrections include both
+thermal enthalpy contributions and vibrational entropy, so temperature can affect the
+relative stability of many phases. Incorporating a similar vibrational Gibbs-energy
+correction for the line compounds and oxides is a natural next step for the present model.
 
 \begin{figure}[htbp]
   \centering
@@ -331,8 +465,13 @@ under an open oxygen reservoir. Its key conclusions are:
   \item The Mo--V--B and Hf--Zr--B results illustrate two outcomes from the same model:
   delayed boron oxidation with rich secondary chemistry in Mo--V--B, and earlier boron
   oxidation with simple oxide partitioning in Hf--Zr--B.
+  \item Compared with a fixed-composition boride treatment, allowing the residual boride
+  composition to evolve lowers the predicted oxidation onset and reveals intermediate
+  selective-oxidation pathways that would otherwise be missed.
   \item Because temperature dependence is included only for the boride configurational
   entropy, temperature mainly affects the miscibility gap of the starting boride.
+  \item A future extension is to add vibrational/thermal Gibbs-energy corrections, such
+  as the SISSO-based correction used in high-throughput HEA oxidation studies.
 \end{itemize}
 
 \end{document}

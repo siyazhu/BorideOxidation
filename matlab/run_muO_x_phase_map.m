@@ -5,8 +5,8 @@ clear; clc;
 % Temperature and scan grid.
 % xValues is the initial M1 fraction in M1_x M2_(1-x) B2.
 TValue = 700;                  % K
-xValues = 0:0.02:1;
-muOValues = -8.8:0.03:-4;  % eV per O atom
+xValues = 0:0.01:1;
+muOValues = -8.8:0.005:-8;  % eV per O atom
 
 % System definition. For Mo-V-B, M1 is Mo and M2 is V.
 M1 = "Mo";

@@ -25,6 +25,10 @@ conserved element in the optimization.
 
 ## Repository Layout
 
+- `main.tex`
+  - Overleaf-ready report entry point. The required figures are also copied at
+    the repository root so that a GitHub-imported Overleaf project can compile
+    without path changes.
 - `scripts/`
   - PowerShell utilities for preparing phase tables and solving the linear
     programming problem.
@@ -67,7 +71,11 @@ in formula units, and \(a_{p,E}\) is the stoichiometric coefficient of element
 
 ## Report
 
-The current English summary report is available at:
+The current English summary report can be compiled directly from:
+
+- `main.tex`
+
+For the local repository layout, a mirrored copy is also kept at:
 
 - `report/movb_oxidation_report.pdf`
 - `report/movb_oxidation_report.tex`

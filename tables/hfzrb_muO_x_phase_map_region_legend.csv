@@ -1,0 +1,9 @@
+region_id,assemblage_family,grid_point_count
+1,HfZrB2,905
+2,B6O + ZrO2,4
+3,B2O3 + ZrO2,57
+4,B6O + HfO2 + HfZrB2,1108
+5,B6O + HfO2 + ZrO2,196
+6,B2O3 + HfO2 + ZrO2,2793
+7,B6O + HfO2,31
+8,B2O3 + HfO2,57

@@ -16,7 +16,7 @@
   urlcolor=blue
 }
 
-\title{Thermodynamic Modeling of Oxidation in Mixed Mo--V Borides}
+\title{Thermodynamic Modeling of Oxidation in Mixed Diborides}
 \author{}
 \date{\today}
 
@@ -30,10 +30,11 @@
 The input data consist of two groups of 0 K energies.
 
 \paragraph{Mixed borides.}
-For the Mo--V boride phase, special quasirandom structures (SQS) were generated at multiple
-Mo/V compositions to approximate substitutional disorder on the metal sublattice. The
-energies of these structures were then computed using GRACE. These calculations provide
-the composition-dependent 0 K enthalpy data for Mo$_x$V$_{1-x}$B$_2$. These calculations are done by Chase using the BLADE package.
+For the mixed boride phases, special quasirandom structures (SQS) were generated at multiple
+metal-sublattice compositions to approximate substitutional disorder. The energies of
+these structures were then computed using GRACE. These calculations provide the
+composition-dependent 0 K enthalpy data for Mo$_x$V$_{1-x}$B$_2$ and
+Hf$_x$Zr$_{1-x}$B$_2$. These calculations are done by Chase using the BLADE package.
 
 \paragraph{Non-boride phases.}
 Candidate elemental phases, oxides, borides, and intermetallic compounds were obtained
@@ -42,15 +43,15 @@ all phases entering the thermodynamic model are on the same energy scale. This s
 collection and GRACE energy calculation workflow was completed by Chase.
 
 \paragraph{Post-processing.}
-Custom code was written by Codex to organize all calculated energies into phase tables. The
-Mo--V boride energies were fit with a Redlich--Kister (RK) form, and the fitted boride
-enthalpy was combined with ideal configurational entropy. This configurational entropy
-is the only temperature-dependent term included in the present model.
+Custom code was written by Codex to organize all calculated energies into phase tables. For
+each mixed boride, the 0 K enthalpy was fit with a Redlich--Kister (RK) form, and the
+fitted boride enthalpy was combined with ideal configurational entropy. This configurational
+entropy is the only temperature-dependent term included in the present model.
 
 \section{Thermodynamic Model}
 
-Let \(y\) denote the Mo fraction on the metal sublattice of the boride phase. The boride
-free energy per (Mo,V)B$_2$ formula unit is modeled as
+Let \(y\) denote the \(M_1\) fraction on the metal sublattice of a mixed diboride
+\(M_{1,y}M_{2,1-y}\)B$_2$. The boride free energy per \((M_1,M_2)\)B$_2$ formula unit is modeled as
 \begin{equation}
 G_{\mathrm{boride}}(y,T)
 = H_{\mathrm{RK}}(y)
@@ -59,7 +60,7 @@ G_{\mathrm{boride}}(y,T)
 where
 \begin{equation}
 H_{\mathrm{RK}}(y)
-= (1-y)H_{\mathrm{VB_2}} + yH_{\mathrm{MoB_2}}
+= (1-y)H_{M_2\mathrm{B_2}} + yH_{M_1\mathrm{B_2}}
 + y(1-y)\sum_i L_i(2y-1)^i .
 \end{equation}
 
@@ -75,17 +76,17 @@ For a fixed initial composition \(x_0\), temperature \(T\), and oxygen chemical 
 Here \(n_p\) is the amount of phase \(p\) measured in formula units, and
 \(a_{p,E}\) is the stoichiometric coefficient of element \(E\) in one formula unit of
 phase \(p\). For example, for B$_2$O$_3$, \(a_{p,\mathrm{B}}=2\) and
-\(a_{p,\mathrm{O}}=3\); for a boride pseudo-phase Mo$_y$V$_{1-y}$B$_2$,
-\(a_{p,\mathrm{Mo}}=y\), \(a_{p,\mathrm{V}}=1-y\), and
+\(a_{p,\mathrm{O}}=3\); for a boride pseudo-phase \(M_{1,y}M_{2,1-y}\)B$_2$,
+\(a_{p,M_1}=y\), \(a_{p,M_2}=1-y\), and
 \(a_{p,\mathrm{B}}=2\). The oxygen grand potential is
 \begin{equation}
 \Omega =
 \sum_p n_p \left(G_p - a_{p,O}\mu_O\right),
 \end{equation}
-subject to conservation of Mo, V, and B,
+subject to conservation of \(M_1\), \(M_2\), and B,
 \begin{align}
-\sum_p n_p a_{p,\mathrm{Mo}} &= x_0, \\
-\sum_p n_p a_{p,\mathrm{V}}  &= 1-x_0, \\
+\sum_p n_p a_{p,M_1} &= x_0, \\
+\sum_p n_p a_{p,M_2}  &= 1-x_0, \\
 \sum_p n_p a_{p,\mathrm{B}}  &= 2,
 \end{align}
 with \(n_p \ge 0\). Oxygen is not conserved because the system is coupled to an oxygen
@@ -207,6 +208,75 @@ this corresponds to Region 15, B$_2$O$_3$ + VMo, which is a line-like feature ra
 a broad two-dimensional field. Upon further increasing \(\mu_O\), all paths eventually enter
 the VBO$_3$-containing Region 10.
 
+\section{A Contrasting Case: Hf--Zr--B}
+
+The same workflow was then applied to Hf$_x$Zr$_{1-x}$B$_2$. The resulting
+\(x_{\mathrm{Hf}}\)--\(\mu_O\) assemblage map at 700 K is shown in
+Fig.~\ref{fig:hfzrb-x-muo-map}, and the numbered regions are listed in
+Table~\ref{tab:hfzrb-regions}. This system follows the same thermodynamic
+rules as Mo--V--B, but the oxidation pathway is much simpler.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../figures/hfzrb_muO_x_phase_map/assemblage_region_map.png}
+  \caption{Phase assemblage boundaries in the Hf--Zr--B
+  \(x_{\mathrm{Hf}}\)--\(\mu_O\) grid at 700 K. Region numbers are defined in
+  Table~\ref{tab:hfzrb-regions}.}
+  \label{fig:hfzrb-x-muo-map}
+\end{figure}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.12\textwidth}
+                  >{\raggedright\arraybackslash}p{0.44\textwidth}
+                  >{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+\caption{Numbered phase assemblages in the Hf--Zr--B
+\(x_{\mathrm{Hf}}\)--\(\mu_O\) map.}
+\label{tab:hfzrb-regions}\\
+\toprule
+Region & Assemblage & Comment \\
+\midrule
+\endfirsthead
+\toprule
+Region & Assemblage & Comment \\
+\midrule
+\endhead
+1 & HfZrB$_2$ & Single mixed boride phase. \\
+2 & B$_6$O + ZrO$_2$ & Zr-rich endpoint feature. \\
+3 & B$_2$O$_3$ + ZrO$_2$ & High-\(\mu_O\) Zr-rich endpoint feature. \\
+4 & B$_6$O + HfO$_2$ + HfZrB$_2$ & Partially oxidized boride region. \\
+5 & B$_6$O + HfO$_2$ + ZrO$_2$ & Boride-free intermediate oxidation region. \\
+6 & B$_2$O$_3$ + HfO$_2$ + ZrO$_2$ & High-\(\mu_O\) fully oxidized region. \\
+7 & B$_6$O + HfO$_2$ & Hf-rich endpoint feature. \\
+8 & B$_2$O$_3$ + HfO$_2$ & High-\(\mu_O\) Hf-rich endpoint feature. \\
+\bottomrule
+\end{longtable}
+
+In contrast to Mo--V--B, the Hf--Zr boride does not show an initial two-boride
+miscibility gap at 700 K in the present grid. Oxidation first produces
+HfO$_2$ and B$_6$O while a residual boride remains. The residual boride becomes
+progressively Zr-rich because Hf is preferentially removed into HfO$_2$. Once
+the boride disappears, the system passes through a simple oxide assemblage,
+B$_6$O + HfO$_2$ + ZrO$_2$, before B$_6$O is replaced by B$_2$O$_3$ at higher
+oxygen chemical potential.
+
+The appearance of B$_6$O in Hf--Zr--B but not in Mo--V--B is not a resolution
+artifact. B$_6$O is included in both phase tables. In the current energy scale,
+the B$_6$O--B$_2$O$_3$ crossover occurs at approximately
+\(\mu_O=-8.78\) eV per O atom. Hf--Zr--B begins to oxidize at a lower
+\(\mu_O\), inside the B$_6$O stability window, so B$_6$O appears as an
+intermediate boron oxide. Mo--V--B begins to oxidize only at a higher
+\(\mu_O\), after B$_2$O$_3$ has already become the preferred boron oxide.
+This is consistent with stronger Mo/V--B bonding delaying boron oxidation.
+
+The second difference is the available secondary chemistry. The Mo--V--B
+candidate set contains VBO$_3$, VBO$_4$, and Mo--V intermetallic phases such
+as VMo and V$_3$Mo, which provide several intermediate ways to redistribute V,
+Mo, B, and O after the boride breaks down. In the Hf--Zr--B calculation, the
+stable path is instead dominated by simple dioxide formation. The model
+therefore gives two oxidation narratives from the same thermodynamic machinery:
+Mo--V--B shows delayed boron oxidation and rich secondary phase chemistry,
+whereas Hf--Zr--B shows earlier boron oxidation and direct partitioning into
+HfO$_2$, ZrO$_2$, and boron oxides.
+
 \section{Role of Temperature}
 
 In this simplified model, temperature enters only through the configurational entropy of
@@ -244,8 +314,8 @@ This temperature effect is illustrated in Fig.~\ref{fig:temperature-boride}. Low
 
 \section{Summary}
 
-The current model provides a compact equilibrium description of Mo--V--B oxidation under
-an open oxygen reservoir. Its key conclusions are:
+The current model provides a compact equilibrium description of mixed-boride oxidation
+under an open oxygen reservoir. Its key conclusions are:
 \begin{itemize}
   \item At 700 K and \(x_{\mathrm{Mo}}=0.5\), the unoxidized boride can split into two
   boride compositions.
@@ -255,6 +325,12 @@ an open oxygen reservoir. Its key conclusions are:
   it disappears.
   \item After boride disappearance, the path depends on the initial \(x_{\mathrm{Mo}}\):
   Mo-rich, V-rich, and intermediate compositions follow different intermetallic pathways.
+  \item In Hf--Zr--B, oxidation begins at lower \(\mu_O\), inside the B$_6$O stability
+  window. The boride therefore oxidizes through a B$_6$O-containing intermediate before
+  reaching B$_2$O$_3$ + HfO$_2$ + ZrO$_2$.
+  \item The Mo--V--B and Hf--Zr--B results illustrate two outcomes from the same model:
+  delayed boron oxidation with rich secondary chemistry in Mo--V--B, and earlier boron
+  oxidation with simple oxide partitioning in Hf--Zr--B.
   \item Because temperature dependence is included only for the boride configurational
   entropy, temperature mainly affects the miscibility gap of the starting boride.
 \end{itemize}

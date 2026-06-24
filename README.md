@@ -1,20 +1,21 @@
 # BorideOxidation
 
-Thermodynamic workflow for modeling oxidation of mixed Mo--V diborides,
-Mo\(_x\)V\(_{1-x}\)B\(_2\), using GRACE-computed phase energies.
+Thermodynamic workflow for modeling oxidation of mixed diborides,
+including Mo\(_x\)V\(_{1-x}\)B\(_2\) and Hf\(_x\)Zr\(_{1-x}\)B\(_2\),
+using GRACE-computed phase energies.
 
 ## Overview
 
 This repository contains scripts and generated summary data for a simplified
 oxidation model of mixed borides. The workflow is:
 
-1. Generate SQS structures for mixed Mo--V borides and compute their energies
+1. Generate SQS structures for mixed borides and compute their energies
    with GRACE.
 2. Collect elemental, oxide, boride, and intermetallic structures from
    Materials Project and compute their energies with GRACE.
 3. Organize the calculated energies into phase tables.
 4. Fit the boride 0 K enthalpy with a Redlich--Kister model.
-5. Add ideal configurational entropy on the Mo/V boride sublattice as the only
+5. Add ideal configurational entropy on the mixed-metal boride sublattice as the only
    temperature-dependent term.
 6. Minimize an oxygen grand potential at fixed initial composition,
    temperature, and oxygen chemical potential.
@@ -39,6 +40,11 @@ conserved element in the optimization.
   - `run_muO_T_phase_map.m`: assemblage map in the \(\mu_O\)-temperature plane.
   - `run_muO_x_phase_map.m`: assemblage map in the \(\mu_O\)-initial-composition
     plane.
+  - `run_hfzrb_oxidation_scan.m`: Hf--Zr--B one-dimensional scan.
+  - `run_hfzrb_muO_T_phase_map.m`: Hf--Zr--B assemblage map in the
+    \(\mu_O\)-temperature plane.
+  - `run_hfzrb_muO_x_phase_map.m`: Hf--Zr--B assemblage map in the
+    \(\mu_O\)-initial-composition plane.
 - `tables/`
   - Processed phase tables, RK coefficients, and compact scan summaries.
 - `figures/`
@@ -65,9 +71,29 @@ minimizing
 \sum_p n_p \left(G_p - a_{p,O}\mu_O\right),
 \]
 
-subject to Mo, V, and B conservation. Here \(n_p\) is the amount of phase \(p\)
+subject to the two metal elements and B conservation. Here \(n_p\) is the amount of phase \(p\)
 in formula units, and \(a_{p,E}\) is the stoichiometric coefficient of element
 \(E\) in phase \(p\).
+
+## Hf--Zr--B Workflow
+
+Prepare the Hf--Zr--B tables from the downloaded calculation folder:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\prepare_hfzrb_tables.ps1
+```
+
+This writes:
+
+- `tables/hfzrb_boride_energy_points.csv`
+- `tables/hfzrb_boride_rk_coefficients.csv`
+- `tables/hfzrb_phase_table.csv`
+
+The corresponding MATLAB entry points are:
+
+- `matlab/run_hfzrb_oxidation_scan.m`
+- `matlab/run_hfzrb_muO_x_phase_map.m`
+- `matlab/run_hfzrb_muO_T_phase_map.m`
 
 ## Report
 

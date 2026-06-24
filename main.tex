@@ -322,7 +322,7 @@ leave the boride lattice in their initial ratio.
 The present model instead allows the residual boride composition
 \(x_{M_1}^{\mathrm{boride}}\) to be optimized together with the phase fractions. The
 effect of this additional degree of freedom is shown in
-Fig.~\ref{fig:fixed-variable-comparison}. The comparison is made by running two otherwise
+Figs.~\ref{fig:movb-fixed-map}--\ref{fig:hfzrb-onset-comparison}. The comparison is made by running two otherwise
 identical calculations. In the variable model, the RK-fitted boride is represented by a
 grid of boride pseudo-phases, allowing the residual boride to change composition or split
 into two boride phases. In the fixed model, only one boride pseudo-phase is retained for
@@ -330,52 +330,52 @@ each initial composition, with the same metal ratio as the initial boride.
 
 \begin{figure}[p]
   \centering
-  \begin{minipage}{0.32\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{figures/movb_fixed_boride_muO_x_phase_map/assemblage_region_map.png}\\
-    \small (a) Mo--V--B, fixed boride
-  \end{minipage}
-  \hfill
-  \begin{minipage}{0.32\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{figures/movb_muO_x_phase_map/assemblage_region_map.png}\\
-    \small (b) Mo--V--B, variable boride
-  \end{minipage}
-  \hfill
-  \begin{minipage}{0.32\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{figures/movb_fixed_boride_muO_x_phase_map/oxidation_onset_comparison.png}\\
-    \small (c) Mo--V--B onset comparison
-  \end{minipage}
-
-  \vspace{0.8em}
-
-  \begin{minipage}{0.32\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{figures/hfzrb_fixed_boride_muO_x_phase_map/assemblage_region_map.png}\\
-    \small (d) Hf--Zr--B, fixed boride
-  \end{minipage}
-  \hfill
-  \begin{minipage}{0.32\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{figures/hfzrb_muO_x_phase_map/assemblage_region_map.png}\\
-    \small (e) Hf--Zr--B, variable boride
-  \end{minipage}
-  \hfill
-  \begin{minipage}{0.32\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{figures/hfzrb_fixed_boride_muO_x_phase_map/oxidation_onset_comparison.png}\\
-    \small (f) Hf--Zr--B onset comparison
-  \end{minipage}
-  \caption{Control calculation comparing fixed-composition and variable-composition
-  boride models. The left and middle columns compare phase assemblage maps obtained when
-  the boride composition is fixed to the initial metal ratio or allowed to evolve. The
-  right column compares the predicted oxidation onset \(\mu_O\). Allowing the boride
-  composition to change shifts the oxidation boundary to lower oxygen chemical potential
-  and reveals intermediate residual-boride pathways that are absent in the
-  fixed-composition treatment.}
-  \label{fig:fixed-variable-comparison}
+  \includegraphics[width=0.92\textwidth]{figures/movb_fixed_boride_muO_x_phase_map/assemblage_region_map.png}
+  \caption{Mo--V--B assemblage map from the fixed-composition boride control calculation.}
+  \label{fig:movb-fixed-map}
 \end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/movb_muO_x_phase_map/assemblage_region_map.png}
+  \caption{Mo--V--B assemblage map from the variable-composition boride model. The
+  residual boride can change composition, revealing partially oxidized states that are
+  absent in the fixed-composition control.}
+  \label{fig:movb-variable-map}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/movb_fixed_boride_muO_x_phase_map/oxidation_onset_comparison.png}
+  \caption{Mo--V--B oxidation onset comparison between fixed-composition and
+  variable-composition boride models.}
+  \label{fig:movb-onset-comparison}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/hfzrb_fixed_boride_muO_x_phase_map/assemblage_region_map.png}
+  \caption{Hf--Zr--B assemblage map from the fixed-composition boride control calculation.}
+  \label{fig:hfzrb-fixed-map}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/hfzrb_muO_x_phase_map/assemblage_region_map.png}
+  \caption{Hf--Zr--B assemblage map from the variable-composition boride model. Hf can be
+  preferentially removed as HfO$_2$, leaving a Zr-rich residual boride.}
+  \label{fig:hfzrb-variable-map}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/hfzrb_fixed_boride_muO_x_phase_map/oxidation_onset_comparison.png}
+  \caption{Hf--Zr--B oxidation onset comparison between fixed-composition and
+  variable-composition boride models.}
+  \label{fig:hfzrb-onset-comparison}
+\end{figure}
+
+\clearpage
 
 The fixed-composition approximation does not merely shift the oxidation boundary. It
 changes the accessible reaction pathways. In Mo--V--B, the variable-composition model

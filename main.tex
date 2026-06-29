@@ -424,8 +424,9 @@ above. In that work, finite-temperature Gibbs energies were corrected using a SI
 descriptor that estimates lattice/vibrational free-energy contributions, together with
 additional temperature-dependent terms for the alloy phase. Those corrections include both
 thermal enthalpy contributions and vibrational entropy, so temperature can affect the
-relative stability of many phases. Incorporating a similar vibrational Gibbs-energy
-correction for the line compounds and oxides is a natural next step for the present model.
+relative stability of many phases. However, as discussed below, the Bartel SISSO
+descriptor cannot be applied directly to the variable-composition boride solid solution
+without introducing an artificial discontinuity in the composition-dependent free energy.
 
 \begin{figure}[htbp]
   \centering
@@ -444,6 +445,179 @@ correction for the line compounds and oxides is a natural next step for the pres
   \caption{Optimized boride compositions at \(x_{\mathrm{Mo}}=0.5\) at (a) 900 K; (b) 1500 K. The temperature dependence comes only from configurational entropy in the boride. As temperature increases, the miscibility gap narrows and the unoxidized boride approaches a single mixed phase.}
   \label{fig:temperature-boride}
 \end{figure}
+
+\section{Limitation of the Bartel SISSO Descriptor for Mixed Borides}
+
+Bartel et al. introduced a compact SISSO descriptor for the finite-temperature Gibbs
+energy of stoichiometric inorganic crystals. They define
+\begin{equation}
+G_p^{\delta}(T)
+=
+G_p(T)-\Delta H_{f,p}(298~\mathrm{K}),
+\end{equation}
+so that
+\begin{equation}
+\Delta G_{f,p}(T)
+=
+\Delta H_{f,p}(298~\mathrm{K})
++
+G_p^{\delta}(T)
+-
+\sum_i \alpha_{p,i}G_i(T),
+\end{equation}
+where \(\alpha_{p,i}\) is the stoichiometric coefficient of element \(i\) in phase
+\(p\), and \(G_i(T)\) is the elemental Gibbs energy in the reference state. The final
+SISSO expression is
+\begin{equation}
+G_{\mathrm{SISSO}}^{\delta}(T)
+=
+\left[
+-2.48\times10^{-4}\ln V
+-
+8.94\times10^{-5}\frac{m}{V}
+\right]T
++
+0.181\ln T
+-
+0.882,
+\end{equation}
+where \(V\) is the volume per atom in \(\text{\AA}^3/\mathrm{atom}\), \(m\) is a reduced
+atomic mass in amu, and \(G_{\mathrm{SISSO}}^{\delta}\) is in eV/atom. For
+stoichiometric line compounds this descriptor is well defined because the composition is
+fixed. The difficulty appears when the same descriptor is used as a function of a
+continuous solid-solution composition.
+
+Bartel et al. considered several ways of converting elemental properties \(x_i\) into
+compound-level descriptors. Three relevant forms are
+\begin{align}
+x_{\mathrm{avg}}
+&=
+\frac{1}{\sum_i\alpha_i}
+\sum_i \alpha_i x_i,
+\label{eq:bartel-xavg}\\
+x_{\mathrm{red}}
+&=
+\frac{1}{(N_{\mathrm{el}}-1)\sum_i\alpha_i}
+\sum_{i\ne j}
+(\alpha_i+\alpha_j)
+\frac{x_i x_j}{x_i+x_j},
+\label{eq:bartel-xred}\\
+x_{\mathrm{diff}}
+&=
+\frac{1}{(N_{\mathrm{el}}-1)\sum_i\alpha_i}
+\sum_{i\ne j}
+(\alpha_i+\alpha_j)
+\left|x_i-x_j\right|,
+\label{eq:bartel-xdiff}
+\end{align}
+where \(N_{\mathrm{el}}\) is the number of elements present in the compound. The final
+SISSO descriptor selected the reduced form in Eq.~\eqref{eq:bartel-xred} for the atomic
+mass, so \(m=m_{\mathrm{red}}\).
+
+This reduced-mass descriptor is not well behaved for a variable-composition solid
+solution. Consider a binary solid solution \(M_{1,1-y}M_{2,y}\) with \(0<y<1\). Equation
+\eqref{eq:bartel-xred} gives
+\begin{equation}
+m_{\mathrm{red}}
+=
+2\frac{m_1m_2}{m_1+m_2},
+\end{equation}
+which is independent of \(y\). Thus, as \(y\to0\), this descriptor does not approach
+\(m_1\), and as \(y\to1\), it does not approach \(m_2\). This is already inconsistent
+with the continuous dilute limit expected for a solid solution.
+
+The same issue appears for the mixed diboride
+\begin{equation}
+M_{1,1-y}M_{2,y}\mathrm{B}_2.
+\end{equation}
+For \(0<y<1\), the phase is treated by the descriptor as a ternary compound with
+\(\alpha_{M_1}=1-y\), \(\alpha_{M_2}=y\), and \(\alpha_B=2\). Defining
+\begin{equation}
+\mu_{ij}=\frac{m_i m_j}{m_i+m_j},
+\end{equation}
+Eq.~\eqref{eq:bartel-xred} gives
+\begin{equation}
+m_{\mathrm{red}}^{(3)}(y)
+=
+\frac{
+\mu_{12}
++
+(3-y)\mu_{1B}
++
+(2+y)\mu_{2B}
+}{3}.
+\end{equation}
+Taking the limit \(y\to0^+\) gives
+\begin{equation}
+m_{\mathrm{red}}^{(3)}(0^+)
+=
+\frac{
+\mu_{12}
++
+3\mu_{1B}
++
+2\mu_{2B}
+}{3}.
+\end{equation}
+However, the endpoint line compound \(M_1\mathrm{B}_2\), treated as a binary compound,
+has
+\begin{equation}
+m_{\mathrm{red}}^{(2)}(M_1\mathrm{B}_2)
+=
+2\mu_{1B}.
+\end{equation}
+In general,
+\begin{equation}
+m_{\mathrm{red}}^{(3)}(0^+)
+\ne
+m_{\mathrm{red}}^{(2)}(M_1\mathrm{B}_2).
+\end{equation}
+
+For example, for \(\mathrm{Mo}_{1-y}\mathrm{V}_{y}\mathrm{B}_2\), the binary endpoint
+value is
+\begin{equation}
+m_{\mathrm{red}}^{(2)}(\mathrm{MoB}_2)
+=
+19.43~\mathrm{amu},
+\end{equation}
+whereas approaching the same endpoint from the ternary Mo--V--B solid solution gives
+\begin{equation}
+m_{\mathrm{red}}^{(3)}
+(\mathrm{Mo}_{1-y}\mathrm{V}_{y}\mathrm{B}_2,\ y\to0^+)
+=
+26.75~\mathrm{amu}.
+\end{equation}
+The limiting value also depends on the direction from which the endpoint is approached.
+For \(\mathrm{Mo}_{1-x}\mathrm{Hf}_{x}\mathrm{B}_2\),
+\begin{equation}
+m_{\mathrm{red}}^{(3)}
+(\mathrm{Mo}_{1-x}\mathrm{Hf}_{x}\mathrm{B}_2,\ x\to0^+)
+=
+37.31~\mathrm{amu}.
+\end{equation}
+Thus the same endpoint, \(\mathrm{MoB}_2\), would have three different reduced masses:
+\begin{equation}
+19.43,\qquad 26.75,\qquad 37.31~\mathrm{amu},
+\end{equation}
+depending on whether it is treated as a binary line compound, approached from the
+Mo--V--B solid solution, or approached from the Mo--Hf--B solid solution.
+
+The volume per atom \(V\) should vary continuously with solid-solution composition in
+the dilute limit, so the discontinuity comes from the reduced-mass descriptor rather than
+from the structural volume. Because \(G_{\mathrm{SISSO}}^{\delta}\) depends explicitly on
+\(m/V\), different limiting values of \(m\) produce different finite-temperature
+corrections for the same endpoint phase. Equivalently, if only the Mo--V--B system is
+considered, the Bartel correction would be discontinuous at the boride endpoints. If one
+tries to define the endpoint correction by extrapolating from intermediate ternary
+compositions, the result is not unique because it depends on the third element used for
+the extrapolation.
+
+For this reason, we do not apply the Bartel SISSO correction pointwise to intermediate
+mixed-boride SQS compositions. The descriptor may still be useful for stoichiometric line
+compounds, such as oxides and intermetallics, where the composition is fixed. For the
+mixed boride phase, a safer treatment is either to omit the Bartel correction or to
+interpolate only the endpoint diboride corrections linearly, without allowing the
+reduced-mass descriptor to modify the miscibility gap.
 
 
 \section{Summary}
